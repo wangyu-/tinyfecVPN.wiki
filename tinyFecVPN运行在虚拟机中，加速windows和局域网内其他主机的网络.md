@@ -54,11 +54,12 @@ ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 
 你只要在windows上把网关改成虚拟机的ip，dns改成8.8.8.8，就可以通过tinyFecVPN加速你的网络了，所有流量都会被重定向。
 
-对于同一局域网中的游戏主机、android、ios设备也一样。网关改成虚拟机的ip，dns改成8.8.8.8。就可以被finyFecVPN加速。
-
+对于同一局域网中的游戏主机、android、ios设备也一样。网关改成虚拟机的ip，dns改成8.8.8.8，就可以被finyFecVPN加速。
 
 # 注意
 
 需要自己编译无限制的server端。
 
-以上方法用win10+virtualbox测试通过，很稳定。但是用win10+vmware遇到了问题，现象是，局域网中的其他虚拟机可以被tinyFecVPN加速，而真机统统不行。也许是我的vmware版本的桥接有bug。
+以上方法用win10+virtualbox测试通过，很稳定。
+
+用win10+vmware测试遇到了问题，现象是，局域网中的其他虚拟机可以被tinyFecVPN加速，而真机统统不行。也许是我的vmware版本的桥接有bug，我看到网上别人的vmware用类似的方法是可以的，你可以自己尝试下。
