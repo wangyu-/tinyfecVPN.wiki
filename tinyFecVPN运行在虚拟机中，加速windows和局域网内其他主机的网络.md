@@ -8,6 +8,8 @@ https://github.com/wangyu-/udp2raw-tunnel/releases/download/20171108.0/lede-17.0
 
 https://github.com/wangyu-/UDPspeeder/wiki/清空iptables的方法
 
+(最新版本的虚拟机可以不清空，因为我已经清空过了；如果你用的是旧的虚拟机镜像，必须清空。)
+
 在虚拟机中安装好tinyFecVPN。
 
 在虚拟机中安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
@@ -45,7 +47,7 @@ echo 1 >/proc/sys/net/ipv4/ip_forward
 iptables -t nat -A POSTROUTING -s 192.168.99.0/24 -o tun100 -j MASQUERADE    #192.168.99.0/24 改成你自己的局域网网段
 
 #配置路由
-ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #192.168.99.1是你的网关(一般是路由器的ip)
+ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #44.55.66.77是你的VPS ip; 192.168.99.1是你的网关(一般是路由器的ip)
 ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
