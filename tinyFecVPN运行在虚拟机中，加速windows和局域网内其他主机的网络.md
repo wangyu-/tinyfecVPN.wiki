@@ -36,7 +36,7 @@ iptables -t nat -A POSTROUTING -i eth0 -o tun100 -j MASQUERADE
 ./tinyvpn_amd64  -c  -r 44.55.66.77:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
 
 #配置路由
-ip route add 45.76.100.53/32 via 192.168.99.1 dev eth0
+ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0
 ip route del default
 ip route add default via 10.222.2.1 dev tun100
 ```
