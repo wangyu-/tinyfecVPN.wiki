@@ -26,17 +26,17 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 # 在虚拟机中运行
 
 ```
+#启动tinyFecVPN服务
+./tinyvpn_amd64  -c  -r 44.55.66.77:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
+
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
 
 #配置SNAT:
-iptables -t nat -A POSTROUTING -i eth0 -o tun100 -j MASQUERADE
-
-#启动tinyFecVPN服务
-./tinyvpn_amd64  -c  -r 44.55.66.77:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
+iptables -t nat -A POSTROUTING -s 192.168.99.0/24 -o tun100 -j MASQUERADE    #192.168.99.0/24 改成你自己的局域网网段
 
 #配置路由
-ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0
-ip route del default
-ip route add default via 10.222.2.1 dev tun100
+ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #192.168.99.1是你的原来的网关(一般是路由器的ip)
+ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
+ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
