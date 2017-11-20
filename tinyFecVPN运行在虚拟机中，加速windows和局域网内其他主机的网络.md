@@ -28,7 +28,6 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 ```
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
-iptables -P FORWARD ACCEPT
 
 #配置SNAT:
 iptables -t nat -A POSTROUTING -i eth0 -o tun100 -j MASQUERADE
