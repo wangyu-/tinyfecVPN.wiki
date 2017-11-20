@@ -1,10 +1,14 @@
 # 准备
 
-下载这个LEDE镜像: https://github.com/wangyu-/udp2raw-tunnel/releases/download/20171108.0/lede-17.01.2-x86_virtual_machine_image.zip
+下载这个LEDE镜像，用virtualBox载入:
 
-用virtualBox载入，在虚拟机中安装好tinyFecVPN。
+https://github.com/wangyu-/udp2raw-tunnel/releases/download/20171108.0/lede-17.01.2-x86_virtual_machine_image.zip
 
-按照这个方法清空虚拟机中的iptables规则: https://github.com/wangyu-/UDPspeeder/wiki/清空iptables的方法
+按照这个方法清空虚拟机中的iptables规则: 
+
+https://github.com/wangyu-/UDPspeeder/wiki/清空iptables的方法
+
+在虚拟机中安装好tinyFecVPN。
 
 # 在VPS中运行
 
