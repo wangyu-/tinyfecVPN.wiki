@@ -45,7 +45,7 @@ echo 1 >/proc/sys/net/ipv4/ip_forward
 iptables -t nat -A POSTROUTING -s 192.168.99.0/24 -o tun100 -j MASQUERADE    #192.168.99.0/24 改成你自己的局域网网段
 
 #配置路由
-ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #192.168.99.1是你的原来的网关(一般是路由器的ip)
+ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #192.168.99.1是你的网关(一般是路由器的ip)
 ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
