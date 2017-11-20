@@ -26,8 +26,8 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 # 在虚拟机中运行
 
 ```
-#启动tinyFecVPN服务
-./tinyvpn_amd64  -c  -r 44.55.66.77:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
+#运行tinyFecVPN client
+./tinyvpn_x86  -c  -r 44.55.66.77:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
 
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
@@ -40,3 +40,8 @@ ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #192.168.99.1是你的
 ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
+
+# 最终效果
+你只要在windows上把网关改成虚拟机的ip，dns改成8.8.8.8，就可以通过finyFecVPN加速你的网络了，所有流量都会被重定向。
+
+对于游戏主机、
