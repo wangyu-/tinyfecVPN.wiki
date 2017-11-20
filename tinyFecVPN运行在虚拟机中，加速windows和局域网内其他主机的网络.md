@@ -10,6 +10,8 @@ https://github.com/wangyu-/UDPspeeder/wiki/清空iptables的方法
 
 在虚拟机中安装好tinyFecVPN。
 
+在虚拟机中安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
+
 # 在VPS中运行
 
 ```
@@ -19,15 +21,22 @@ echo 1 >/proc/sys/net/ipv4/ip_forward
 #配置SNAT:
 iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 
+#启动udp2raw服务
+./udp2raw_amd64 -s -l0.0.0.0:9966 -r 127.0.0.1:8855 --raw-mode faketcp -a -k passwd
+
 #启动tinyFecVPN服务
-./tinyvpn_amd64 -s -l 0.0.0.0:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
+./tinyvpn_amd64 -s -l 127.0.0.1:8855 --sub-net 10.222.2.0 --tun-dev tun100 --report 10 -k 1234
 ```
 
 # 在虚拟机中运行
 
 ```
+#运行udp2raw client
+
+./udp2raw_x86 -c -r45.76.100.53:9966 -l 127.0.0.1:8855 --raw-mode faketcp  -a -k passwd
+
 #运行tinyFecVPN client
-./tinyvpn_x86  -c  -r 44.55.66.77:8855 --sub-net 10.222.2.0 --tun-dev tun100  -k1234
+./tinyvpn_x86 -c -r 127.0.0.1:8855 --sub-net 10.222.2.0 --tun-dev tun100 --keep-reconnect  --report 10 -k 1234
 
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
@@ -42,6 +51,14 @@ ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
 
 # 最终效果
-你只要在windows上把网关改成虚拟机的ip，dns改成8.8.8.8，就可以通过finyFecVPN加速你的网络了，所有流量都会被重定向。
 
-对于游戏主机、
+你只要在windows上把网关改成虚拟机的ip，dns改成8.8.8.8，就可以通过tinyFecVPN加速你的网络了，所有流量都会被重定向。
+
+对于同一局域网中的游戏主机、android、ios设备也一样。网关改成虚拟机的ip，dns改成8.8.8.8。就可以被finyFecVPN加速。
+
+
+# 注意
+
+需要自己编译无限制的server端。
+
+以上方法用win10+virtualbox测试通过，很稳定。但是用win10+vmware遇到了问题，现象是，局域网中的其他虚拟机可以被tinyFecVPN加速，而真机统统不行。也许是我的vmware版本的桥接有bug。
