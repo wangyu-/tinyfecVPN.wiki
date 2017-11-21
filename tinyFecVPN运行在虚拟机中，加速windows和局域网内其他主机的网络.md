@@ -6,7 +6,7 @@ https://github.com/wangyu-/udp2raw-tunnel/releases/download/20171108.0/lede-17.0
 
 按照这个方法清空虚拟机中的iptables规则: 
 
-https://github.com/wangyu-/UDPspeeder/wiki/清空iptables的方法
+https://github.com/wangyu-/tinyFecVPN/wiki/清空iptables的方法
 
 (最新版本的虚拟机可以不清空，因为我已经清空过了；如果你用的是旧的虚拟机镜像，必须清空。)
 
