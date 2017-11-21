@@ -49,7 +49,7 @@ ifconfig tun100 up
 
 # 最终效果
 
-此linux的所有流量默认都会走tinyFecVPN。
+linux本机的所有流量默认都会走tinyFecVPN。
 
 # 注意
 
