@@ -53,6 +53,6 @@ linux本机的所有流量默认都会走tinyFecVPN。
 
 # 注意
 
-需要自己编译无限制的tinyFecVPN server端。
+如果你要用tinyFecVPN访问第三方网站，需要自己编译无限制的tinyFecVPN server端。
 
 
