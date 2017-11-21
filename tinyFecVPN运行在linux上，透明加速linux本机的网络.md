@@ -35,7 +35,7 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 ./tinyvpn_x86 -c -r 127.0.0.1:8855 --sub-net 10.222.2.0 --tun-dev tun100 --keep-reconnect  --report 10 -k 1234
 
 #配置路由规则
-ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #44.55.66.77改成你的VPS ip; 192.168.99.1改成你的网关(一般是路由器的ip)
+ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #44.55.66.77改成你的VPS ip; 192.168.99.1改成你的网关(一般是路由器的ip); eth0 改成你的网卡
 ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
