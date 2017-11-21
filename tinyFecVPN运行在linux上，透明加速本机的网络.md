@@ -1,0 +1,47 @@
+# 准备
+
+按照这个方法清空本机的iptables规则（推荐）: 
+
+https://github.com/wangyu-/tinyFecVPN/wiki/清空iptables的方法
+
+在linux中安装好tinyFecVPN。(tinyFecVPN可以换成UDPspeeder+OpenVPN)
+
+在虚拟机中安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
+
+# 在VPS中运行
+
+```
+#开启ip forward:
+echo 1 >/proc/sys/net/ipv4/ip_forward
+
+#配置SNAT:
+iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
+
+#启动udp2raw服务
+./udp2raw_amd64 -s -l0.0.0.0:9966 -r 127.0.0.1:8855 --raw-mode faketcp -a -k passwd
+
+#启动tinyFecVPN服务
+./tinyvpn_amd64 -s -l 127.0.0.1:8855 --sub-net 10.222.2.0 --tun-dev tun100 --report 10 -k 1234
+```
+
+# 在本地linux中运行
+
+```
+#运行udp2raw client
+
+./udp2raw_x86 -c -r45.76.100.53:9966 -l 127.0.0.1:8855 --raw-mode faketcp  -a -k passwd
+
+#运行tinyFecVPN client
+./tinyvpn_x86 -c -r 127.0.0.1:8855 --sub-net 10.222.2.0 --tun-dev tun100 --keep-reconnect  --report 10 -k 1234
+
+#配置路由
+ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #44.55.66.77是你的VPS ip; 192.168.99.1是你的网关(一般是路由器的ip)
+ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
+ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
+```
+
+# 注意
+
+需要自己编译无限制的tinyFecVPN server端。
+
+
