@@ -10,7 +10,7 @@ https://github.com/wangyu-/UDPspeeder/wiki/清空iptables的方法
 
 (最新版本的虚拟机可以不清空，因为我已经清空过了；如果你用的是旧的虚拟机镜像，必须清空。)
 
-在虚拟机中安装好tinyFecVPN。
+在虚拟机中安装好tinyFecVPN。(tinyFecVPN可以换成UDPspeeder+OpenVPN)
 
 在虚拟机中安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
 
