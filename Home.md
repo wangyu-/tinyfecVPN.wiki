@@ -4,4 +4,6 @@ Welcome to the tinyFecVPN wiki!
 
 [[tinyFecVPN运行在虚拟机中，加速windows和局域网内其他主机的网络]]
 
+[[tinyFecVPN运行在linux上，加速linux本机的网络]]
+
 [[清空iptables的方法]]
