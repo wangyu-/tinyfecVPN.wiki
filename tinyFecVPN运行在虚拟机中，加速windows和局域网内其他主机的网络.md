@@ -33,6 +33,10 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 # 在虚拟机中运行
 
 ```
+# 创建一个持久型tunshe'be
+ip tuntap add tun100 mode tun
+ifconfig tun100 up
+
 #运行udp2raw client
 
 ./udp2raw_x86 -c -r45.76.100.53:9966 -l 127.0.0.1:8855 --raw-mode faketcp  -a -k passwd
@@ -50,6 +54,13 @@ iptables -t nat -A POSTROUTING -s 192.168.99.0/24 -o tun100 -j MASQUERADE    #19
 ip route add 44.55.66.77/32 via 192.168.99.1 dev eth0     #44.55.66.77是你的VPS ip; 192.168.99.1是你的网关(一般是路由器的ip)
 ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
+```
+###### 可选命令
+推荐用如下命令把tun100创建成持久型的tun设备。否则你重启tinyFecVPN后，tun100相关的路由规则会失效，需要重新添加。
+```
+#在运行tinyFecVPN前执行如下命令。只需执行一次，只要不重启就一直有效。
+ip tuntap add tun100 mode tun
+ifconfig tun100 up
 ```
 
 # 最终效果
