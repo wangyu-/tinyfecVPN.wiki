@@ -4,9 +4,9 @@
 
 https://github.com/wangyu-/tinyFecVPN/wiki/清空iptables的方法
 
-在linux中安装好tinyFecVPN。(tinyFecVPN可以换成UDPspeeder+OpenVPN)
+安装好tinyFecVPN。(tinyFecVPN可以换成UDPspeeder+OpenVPN)
 
-在虚拟机中安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
+安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
 
 # 在VPS中运行
 
