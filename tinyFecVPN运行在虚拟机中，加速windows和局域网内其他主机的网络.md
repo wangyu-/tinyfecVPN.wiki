@@ -4,6 +4,8 @@
 
 https://github.com/wangyu-/udp2raw-tunnel/releases/download/20171108.0/lede-17.01.2-x86_virtual_machine_image.zip
 
+确保虚拟机的网络工作在桥接模式。
+
 按照这个方法清空虚拟机中的iptables规则: 
 
 https://github.com/wangyu-/tinyFecVPN/wiki/清空iptables的方法
