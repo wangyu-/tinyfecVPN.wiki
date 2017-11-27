@@ -19,7 +19,7 @@ For little-endian system,use tinyvpn_mips24kc_le
 
 Make sure you have installed a virtual machine software(such as VMware or VirtualBox).
 
-Download and import `lede-17.01.2-x86_virtual_machine_image.zip`,Its less than 10MB. 
+Download and import [lede-17.01.2-x86_virtual_machine_image.zip](https://github.com/wangyu-/udp2raw-tunnel/releases/download/20171108.0/lede-17.01.2-x86_virtual_machine_image.zip) ,Its less than 10MB. 
 
 Run tinyvpn_x86 inside the virtual machine(make sure network adapter of this virtual machine runs at bridged mode).
 
