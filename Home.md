@@ -1,6 +1,6 @@
 Welcome to the tinyFecVPN wiki!
 ## English
-[How to choose a binary for your device](https://github.com/wangyu-/UDPspeeder/wiki/How-to-choose-a-binary-for-your-device)
+[[How to choose a binary for your device]]
 
 ## 中文
 [[使用经验]]
