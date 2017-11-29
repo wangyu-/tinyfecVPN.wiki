@@ -46,6 +46,7 @@ ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ip tuntap add tun100 mode tun
 ifconfig tun100 up
 ```
+(需要你检查自己的ip命令是否支持tuntap，如果不支持，需要安装完整版ip命令)
 
 # 最终效果
 
