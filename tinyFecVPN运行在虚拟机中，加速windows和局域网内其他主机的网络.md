@@ -35,9 +35,6 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77
 # 在虚拟机中运行
 
 ```
-# 创建一个持久型tunshe'be
-ip tuntap add tun100 mode tun
-ifconfig tun100 up
 
 #运行udp2raw client
 
@@ -64,6 +61,7 @@ ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ip tuntap add tun100 mode tun
 ifconfig tun100 up
 ```
+(需要你检查自己的ip命令是否支持tuntap，如果不支持，需要安装完整版ip命令)
 
 # 最终效果
 
