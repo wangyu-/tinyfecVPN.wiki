@@ -11,4 +11,6 @@ iptables -P OUTPUT ACCEPT
 ```
 
 ##### 注意
-不要在udp2raw正在运行的时候清空iptables，正确的做法是先清空iptables再启动udp2raw。tinyFecVPN和UDPspeeder不受此限制。
+不要在udp2raw正在运行的时候清空iptables，正确的做法是先清空iptables再启动udp2raw。
+
+tinyFecVPN和UDPspeeder不受此限制。
