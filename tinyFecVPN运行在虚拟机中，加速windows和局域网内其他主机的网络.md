@@ -23,7 +23,7 @@ https://github.com/wangyu-/tinyFecVPN/wiki/清空iptables的方法
 echo 1 >/proc/sys/net/ipv4/ip_forward
 
 #配置SNAT:
-iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77  ###10.222.0.0/16改成你的VPN的网段，44.55.66.77改成VPS的IP
+iptables -t nat -A POSTROUTING -s 10.222.0.0/16 -j SNAT --to-source 44.55.66.77  # 10.222.0.0/16改成你的VPN的网段，44.55.66.77改成VPS的IP
 
 #启动udp2raw服务
 ./udp2raw_amd64 -s -l0.0.0.0:9966 -r 127.0.0.1:8855 --raw-mode faketcp -a -k passwd
