@@ -7,6 +7,8 @@ Welcome to the tinyFecVPN wiki!
 
 [[清空iptables的方法]]
 
+[[废弃的wiki内容]]
+
 #### 应用实例
 
 [[透过tinyFecVPN免改iptables加速网络]]
