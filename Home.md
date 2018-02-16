@@ -2,6 +2,8 @@ Welcome to the tinyFecVPN wiki!
 ## English
 [[How to choose a binary for your device]]
 
+[[run tinyfecVPN as non-root]]
+
 ## 中文
 [[使用经验]]
 
