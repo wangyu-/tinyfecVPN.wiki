@@ -7,6 +7,6 @@ You must have `setcap` utility as a prerequisite. `setcap` is shipped with most 
 sudo setcap cap_net_admin+ep ./tinyvpn_arm
 ```
 
-Done，then you can run tinyfecVPN with non-root account.
+Done. Now you can run tinyfecVPN with any account.
 
 It works for both client and server.
