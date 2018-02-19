@@ -1,4 +1,4 @@
-Welcome to the tinyFecVPN wiki!
+Welcome to the tinyfecVPN wiki!
 ## English
 [[How to choose a binary for your device]]
 
