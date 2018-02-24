@@ -2,7 +2,7 @@ This tutorial explains how to redirect all traffic through tinyfecVPN, its essen
 
 ## prepare
 
-clear all you iptables :
+clear all you iptables rule on both sides:
 
 https://github.com/wangyu-/tinyfecVPN/wiki/how-to-fully-clear-iptables
 
