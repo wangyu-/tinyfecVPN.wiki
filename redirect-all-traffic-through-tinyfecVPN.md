@@ -6,10 +6,6 @@ clear all you iptables rule on both sides(to avoid troubles):
 
 https://github.com/wangyu-/tinyfecVPN/wiki/how-to-fully-clear-iptables
 
-download tinyfecVPN binary from: 
-
-https://github.com/wangyu-/tinyfecVPN/releases
-
 ## run at server side:
 
 ```
@@ -35,3 +31,5 @@ ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
 
+## note:
+You need to compile un-restricted tinyfecVPN server by youself.
