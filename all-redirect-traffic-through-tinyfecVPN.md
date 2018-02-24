@@ -1,4 +1,4 @@
-This tutorial tells you how to redirect all traffic through tinyfecVPN, it essentially same for all VPNs.
+This tutorial tells you how to redirect all traffic through tinyfecVPN, its essentially same for all VPNs.
 
 ## prepare
 
