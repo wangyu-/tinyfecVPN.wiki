@@ -4,6 +4,8 @@ Welcome to the tinyfecVPN wiki!
 
 [[run tinyfecVPN as non-root]]
 
+[[redirect traffic with tinyfecVPN]]
+
 ## 中文
 [[使用经验]]
 
