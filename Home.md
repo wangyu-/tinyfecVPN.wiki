@@ -4,7 +4,7 @@ Welcome to the tinyfecVPN wiki!
 
 [[run tinyfecVPN as non-root]]
 
-[[redirect traffic with tinyfecVPN]]
+[[redirect all traffic through tinyfecVPN]]
 
 [[how to fully clear iptables]]
 
