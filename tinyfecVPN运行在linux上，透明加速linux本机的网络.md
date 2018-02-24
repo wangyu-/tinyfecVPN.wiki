@@ -40,9 +40,9 @@ ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100
 ```
 ###### 可选命令
-可以用如下命令把tun100创建成持久型的tun设备。否则你重启tinyFecVPN后，tun100相关的路由规则会失效，需要重新添加。
+可以用如下命令把tun100创建成持久型的tun设备。否则你重启tinyfecVPN后，tun100相关的路由规则会失效，需要重新添加。
 ```
-#在运行tinyFecVPN前执行如下命令。只需执行一次，只要不重启就一直有效。
+#在运行tinyfecVPN前执行如下命令。只需执行一次，只要不重启就一直有效。
 ip tuntap add tun100 mode tun
 ifconfig tun100 up
 ```
@@ -54,6 +54,6 @@ linux本机的所有流量默认都会走tinyfecVPN。
 
 # 注意
 
-如果你要用tinyFecVPN访问第三方网站，需要自己编译无限制的tinyfecVPN server端。
+如果你要用tinyfecVPN访问第三方网站，需要自己编译无限制的tinyfecVPN server端。
 
 
