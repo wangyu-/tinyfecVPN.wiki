@@ -2,9 +2,9 @@
 
 按照这个方法清空本机的iptables规则（推荐）: 
 
-https://github.com/wangyu-/tinyFecVPN/wiki/清空iptables的方法
+https://github.com/wangyu-/tinyfecVPN/wiki/清空iptables的方法
 
-安装好tinyFecVPN。(tinyFecVPN可以换成UDPspeeder+OpenVPN)
+安装好tinyfecVPN。(tinyfecVPN可以换成UDPspeeder+OpenVPN)
 
 安装好udp2raw。(可选，鉴于运营商封udp这个问题比较普遍，建议配合udp2raw使用)
 
