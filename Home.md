@@ -6,6 +6,8 @@ Welcome to the tinyfecVPN wiki!
 
 [[redirect traffic with tinyfecVPN]]
 
+[[how to fully clear iptables]]
+
 ## 中文
 [[使用经验]]
 
