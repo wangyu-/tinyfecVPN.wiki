@@ -36,7 +36,7 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
 
 #配置路由规则
 ip route add 44.55.66.77/32 via 192.168.99.1    #44.55.66.77改成你的VPS ip; 192.168.99.1改成你的网关(一般是路由器的ip)
-ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100     #如果是openvpn，10.222.2.1需要修改。
+ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100    
 ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100   
 ```
 ###### 可选命令
@@ -55,5 +55,9 @@ linux本机的所有流量默认都会走tinyfecVPN。
 # 注意
 
 如果你要用tinyfecVPN访问第三方网站，需要自己编译无限制的tinyfecVPN server端。
+
+把tinyfecVPN换成UDPspeeder+OpenVPN的详细设置,可以参考这篇文章：
+
+https://github.com/wangyu-/UDPspeeder/wiki/UDPspeeder-openvpn-config-guide
 
 
