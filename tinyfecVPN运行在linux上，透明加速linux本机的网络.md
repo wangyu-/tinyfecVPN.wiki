@@ -36,8 +36,8 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
 
 #配置路由规则
 ip route add 44.55.66.77/32 via 192.168.99.1    #44.55.66.77改成你的VPS ip; 192.168.99.1改成你的网关(一般是路由器的ip)
-ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100     
-ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100    
+ip route add 0.0.0.0/1 via 10.222.2.1 dev tun100     #如果是openvpn，10.222.2.1需要修改。
+ip route add 128.0.0.0/1 via 10.222.2.1 dev tun100   
 ```
 ###### 可选命令
 可以用如下命令把tun100创建成持久型的tun设备。否则你重启tinyfecVPN后，tun100相关的路由规则会失效，需要重新添加。
