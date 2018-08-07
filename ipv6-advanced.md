@@ -17,7 +17,7 @@ bandwagonhost VPS is used as an example. Though bandwagonhost VPS gives you a `/
 
 config two ip address at VPS's control page: 
 ```
-#this should be the default one
+#this should be the default one, you'd better not change it
 2607:8700:aabb:ccdd::
 #this is the new one you assigned
 2607:8700:aabb:ccdd::2
@@ -31,7 +31,7 @@ ip addr del 2607:8700:aabb:ccdd::2 dev venet0
 
 ### run at server side
 ```
-ip -6 addr add 2607:8700:aabb:ccdd::10/64 dev tun100
+ip -6 addr add 2607:8700:aabb:ccdd::10/64 dev tun100   # is just any unused ip in the `/64` block, its doesnt need to be configured in the web control page, and it doesnt need to be route-able/accessable
 sysctl -w net.ipv6.conf.all.forwarding=1
 ```
 
