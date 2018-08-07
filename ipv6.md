@@ -1,5 +1,6 @@
 # ipv6 inside vpn
 tinyfecVPN supports ipv6 inside vpn natively,just it doesnt allocate a ipv6 adress by default.
+
 assume you have already set up a tinyfecVPN connection:
 ```
 #server side
