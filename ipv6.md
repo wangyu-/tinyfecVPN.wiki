@@ -10,6 +10,8 @@ assume you have already set up a tinyfecVPN connection:
 tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 
+In this article, we will setup an ipv6 nat mode vpn as example.
+
 ### run at server side
 ```
 ip -6 addr add fd48::1/64 dev tun100
