@@ -26,6 +26,6 @@ route -A inet6 add default gw fd48::1
 ##### Done
 everything is done
 
-# connect vpn via ipv6
+# establish a tinyfecVPN connection via ipv6
 
 tinyfecvpn currenly doesnt support it natively, but with the help of a 6to4/4to6 tunnel you can connect via ipv6 easily, the process is trival. (socat,tinyportMapper,udp2raw and UDPspeeder all support 6to4/4to6 tunnel)
