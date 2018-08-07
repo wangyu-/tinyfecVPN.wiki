@@ -17,13 +17,13 @@ sysctl -w net.ipv6.conf.all.forwarding=1
 ip6tables -t nat -A POSTROUTING -s fd48::0/64 ! -d fd48::0/64 -j MASQUERADE  #make sure you have ip6tables install and your kernel supports ipv6 nat
 ```
 
-##### run client side
+### run at client side
 ```
 ip -6 addr add fd48::2/64 dev tun100 scope link
 route -A inet6 add default gw fd48::1
 ```
 
-##### Other
+### Other
 
 Maybe you also need this at server side or both sides
 ```
@@ -32,7 +32,7 @@ ip6tables -I OUTPUT -p ipv6-icmp -j ACCEPT
 ip6tables -I FORWARD -p ipv6-icmp -j ACCEPT
 ```
 
-##### Done
+### Done
 Done
 
 # establish a tinyfecVPN connection via ipv6
