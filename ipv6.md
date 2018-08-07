@@ -10,7 +10,7 @@ assume you have already set up a tinyfecVPN connection:
 tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 
-In this article, we will setup an ipv6 nat mode vpn as example. To setup a non-NAT ipv6 VPN, see [this](https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-non-NAT) article.
+In this article, we will setup an ipv6 nat mode vpn as example, and redirects all ipv6 traffic by defualt. To setup a non-NAT ipv6 VPN, see [this](https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-non-NAT) article.
 
 ### run at server side
 ```
