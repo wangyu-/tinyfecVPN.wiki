@@ -50,4 +50,4 @@ ip6tables -I FORWARD -p ipv6-icmp -j ACCEPT
 ```
 
 ### Done
-Done. 
+Done. Now the client `2607:8700:aabb:ccdd::2` is reachable publicly.
