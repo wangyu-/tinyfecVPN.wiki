@@ -24,7 +24,7 @@ route -A inet6 add default gw fd48::1
 ```
 
 ##### Done
-everything is done
+todo
 
 # establish a tinyfecVPN connection via ipv6
 
