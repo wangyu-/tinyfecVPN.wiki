@@ -13,7 +13,7 @@ tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
 bandwagonhost VPS is used as an example. Though bandwagonhost VPS gives you a `/64` block, it only allows you to use 3 
  ipv6 addresses. Nevertheless, we only need 2 to get it work.
 
-# prepare
+### prepare
 
 config two ip address at VPS's control page: 
 ```
