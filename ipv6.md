@@ -33,7 +33,7 @@ ip6tables -I FORWARD -p ipv6-icmp -j ACCEPT
 ```
 
 ### Done
-Done
+Now you can get a score of 10/10 from test-ipv6.com
 
 # establish a tinyfecVPN connection via ipv6
 
