@@ -22,7 +22,7 @@ ip6tables -t nat -A POSTROUTING -s fd48::0/64 ! -d fd48::0/64 -j MASQUERADE  #ma
 ### run at client side
 ```
 ip -6 addr add fd48::2/64 dev tun100
-route -A inet6 add default gw fd48::1
+ip -6 route add default via fd48::1
 ```
 
 ### Other
