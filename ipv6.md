@@ -1,0 +1,30 @@
+# ipv6 inside vpn
+tinyfecVPN supports ipv6 inside vpn natively,just it doesnt allocate a ipv6 adress by default.
+assume you have already set up a tinyfecVPN connection:
+```
+#server side
+./tinyvpn -s -l 0.0.0.0:30000 --sub-net 10.0.2.0 --tun-dev tun100
+
+#client side
+tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
+```
+
+### run at server side
+```
+ip -6 addr add fd48::1/64 dev tun100
+sysctl -w net.ipv6.conf.all.forwarding=1
+ip6tables -t nat -A POSTROUTING -s fd48::0/64 ! -d fd48::0/64 -j MASQUERADE  #make sure you have ip6tables install and your kernel supports ipv6 nat
+```
+
+##### run client side
+```
+ip -6 addr add fd48::2/64 dev tun100 scope link
+route -A inet6 add default gw fd48::1
+```
+
+##### Done
+everything is done
+
+# connect vpn via ipv6
+
+tinyfecvpn currenly doesnt support it natively, but with the help of a 6to4/4to6 tunnel you can connect via ipv6 easily, the process is trival. (socat,tinyportMapper,udp2raw and UDPspeeder all support 6to4/4to6 tunnel)
