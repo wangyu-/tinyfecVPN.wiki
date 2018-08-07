@@ -9,8 +9,6 @@ Welcome to the tinyfecVPN wiki!
 [[how to fully clear iptables]]
 
 [[ipv6]]
-
-[[ipv6 advanced]]
 ## 中文
 [[使用经验]]
 
