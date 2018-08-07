@@ -23,8 +23,17 @@ ip -6 addr add fd48::2/64 dev tun100 scope link
 route -A inet6 add default gw fd48::1
 ```
 
+##### Other
+
+Maybe you also need this at server side or both sides
+```
+ip6tables -I INPUT -p ipv6-icmp -j ACCEPT
+ip6tables -I OUTPUT -p ipv6-icmp -j ACCEPT
+ip6tables -I FORWARD -p ipv6-icmp -j ACCEPT
+```
+
 ##### Done
-todo
+Done
 
 # establish a tinyfecVPN connection via ipv6
 
