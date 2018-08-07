@@ -10,7 +10,7 @@ Welcome to the tinyfecVPN wiki!
 
 [[ipv6]]
 
-[[ipv6 non-NAT]]
+[[ipv6 advanced]]
 ## 中文
 [[使用经验]]
 
