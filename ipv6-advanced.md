@@ -32,7 +32,7 @@ delete one ip addres from the default interface, bc we want to use it for our VP
 ip addr del 2607:8700:aabb:ccdd::2 dev venet0
 ```
 
-iconfig output:
+the ifconfig output now:
 ```
 venet0    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           inet addr:127.0.0.1  P-t-P:127.0.0.1  Bcast:0.0.0.0  Mask:255.255.255.255
