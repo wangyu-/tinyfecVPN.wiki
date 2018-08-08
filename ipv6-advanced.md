@@ -98,6 +98,12 @@ eth0      Link encap:Ethernet  HWaddr 12:00:00:34:56:78
           inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22d/128 Scope:Global
           inet6 addr: fe80::5400:ff:fe61:f22c/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+
+tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          inet addr:10.0.2.1  P-t-P:10.0.2.2  Mask:255.255.255.255
+          UP POINTOPOINT RUNNING NOARP MULTICAST  MTU:1500  Metric:1
+          RX packets:145461 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:215513 errors:0 dropped:0 overruns:0 carrier:0
 ```
 
 
