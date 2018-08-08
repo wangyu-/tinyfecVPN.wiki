@@ -95,7 +95,6 @@ ifconfig output:
 eth0      Link encap:Ethernet  HWaddr 12:00:00:34:56:78
           inet addr:44.55.66.77 Bcast:44.55.66.255  Mask:255.255.254.0
           inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22c/64 Scope:Global
-          inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22d/128 Scope:Global
           inet6 addr: fe80::5400:ff:fe61:f22c/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
 
@@ -126,7 +125,6 @@ done. ifconfig output now:
 eth0      Link encap:Ethernet  HWaddr 12:00:00:34:56:78
           inet addr:44.55.66.77 Bcast:44.55.66.255  Mask:255.255.254.0
           inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22c/64 Scope:Global
-          inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22d/128 Scope:Global
           inet6 addr: fe80::5400:ff:fe61:f22c/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
 
