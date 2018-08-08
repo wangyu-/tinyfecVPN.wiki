@@ -84,7 +84,7 @@ eth0      Link encap:Ethernet  HWaddr 12:00:00:34:56:78
 ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
 sysctl -w net.ipv6.conf.all.forwarding=1
 sysctl -w net.ipv6.conf.all.proxy_ndp=1
-ip neigh add proxy 2001:19f0:aabb:ccdd::2 dev eth0   # use eth0 here, the default network interface.
+ip neigh add proxy 2001:19f0:aabb:ccdd::2 dev eth0   # its eth0 here, the default network interface.
 ```
 
 ### run at client side
