@@ -32,6 +32,16 @@ delete one ip addres from the default interface, bc we want to use it for our VP
 ip addr del 2607:8700:aabb:ccdd::2 dev venet0
 ```
 
+iconfig output:
+```
+venet0    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          inet addr:127.0.0.1  P-t-P:127.0.0.1  Bcast:0.0.0.0  Mask:255.255.255.255
+          inet6 addr: 2607:8700:aabb:ccdd::/128 Scope:Global
+          UP BROADCAST POINTOPOINT RUNNING NOARP  MTU:1500  Metric:1
+          RX packets:730020 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:1180760 errors:0 dropped:330 overruns
+```
+
 ### run at server side
 ```
 ip -6 addr add 2607:8700:aabb:ccdd::10/64 dev tun100   # is just any unused ip in the `/64` block, its doesnt need to be configured in the web control page, and it doesnt need to be route-able/accessable
