@@ -10,7 +10,7 @@ Welcome to the tinyfecVPN wiki!
 
 [[ipv6 VPN]]
 
-[[ipv6 advanced]]
+[[ipv6 VPN advanced]]
 ## 中文
 [[使用经验]]
 
