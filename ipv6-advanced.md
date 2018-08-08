@@ -88,7 +88,7 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 ```
 
 # Vultr VPS
-Vultr assign a `/64` block to your default interface, by default. You can use any address in the `/64`,without the need of web control page. But you have to use NDP proxy to make new assigned address routeable. (by contrast. bandwagon host's new ip is assigned via web control page, and become routable as soon as you assigned it)
+Vultr assign a `/64` block to your default interface by default. You can use any address in the `/64` block,without the need of web control page. But you have to use NDP proxy to make new assigned address routeable. (by contrast. bandwagon host's new ip is assigned via web control page, and become routable as soon as you assigned it. bandwagon host only allows 3 individual ipv6 addresses instead of a whole block)
 
 ifconfig output:
 ```
@@ -106,7 +106,6 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           TX packets:215513 errors:0 dropped:0 overruns:0 carrier:0
 ```
 
-
 ### run at server side
 ```
 ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
@@ -122,4 +121,17 @@ ip -6 route add default via 2001:19f0:aabb:ccdd::10
 ```
 
 ### Done
-done.
+done. ifconfig output now:
+```
+eth0      Link encap:Ethernet  HWaddr 12:00:00:34:56:78
+          inet addr:44.55.66.77 Bcast:44.55.66.255  Mask:255.255.254.0
+          inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22c/64 Scope:Global
+          inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22d/128 Scope:Global
+          inet6 addr: fe80::5400:ff:fe61:f22c/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+
+tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          inet addr:10.0.2.1  P-t-P:10.0.2.2  Mask:255.255.255.255
+          inet6 addr: 2001:19f0:aabb:ccdd::10/120 Scope:Global
+          UP POINTOPOINT RUNNING NOARP MULTICAST  MTU:1500  Metric:1
+```
