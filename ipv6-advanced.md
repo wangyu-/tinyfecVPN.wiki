@@ -10,10 +10,11 @@ assume you have already set up a tinyfecVPN connection:
 tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 
+# bandwagonhost VPS 
 bandwagonhost VPS is used as an example. Though bandwagonhost VPS gives you a `/64` block, it only allows you to use 3 
  ipv6 addresses. Nevertheless, we only need 2 to get it work.  
 
-This article may not work with other VPS providers.
+It may not work with other VPS providers.
 
 ### prepare
 
@@ -53,3 +54,34 @@ ip6tables -I FORWARD -p ipv6-icmp -j ACCEPT
 
 ### Done
 Done. Now the client `2607:8700:aabb:ccdd::2` is reachable publicly.
+
+# Vultr VPS
+Vultr assign a `/64` block to your default interface, by default. You can use any address in the `/64`,without the need of web control page. But youu have to use NDP proxy to make new assigned address routeable. 
+
+ifconfig output:
+```
+eth0      Link encap:Ethernet  HWaddr 56:00:00:61:f2:2c
+          inet addr:44.55.66.77 Bcast:45.76.101.255  Mask:255.255.254.0
+          inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22c/64 Scope:Global
+          inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22d/128 Scope:Global
+          inet6 addr: fe80::5400:ff:fe61:f22c/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+```
+
+
+### run at server side
+```
+ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
+sysctl -w net.ipv6.conf.all.forwarding=1
+sysctl -w net.ipv6.conf.all.proxy_ndp=1
+ip neigh add proxy 2001:19f0:aabb:ccdd::2 dev eth0   # use eth0 here, the default network interface.
+```
+
+### run at client side
+```
+ip -6 addr add 2001:19f0:aabb:ccdd/120 dev tun100
+ip -6 route add default via 2001:19f0:aabb:ccdd::10
+```
+
+### Done
+done.
