@@ -7,7 +7,7 @@ assume you have already set up a tinyfecVPN connection:
 ./tinyvpn -s -l 0.0.0.0:30000 --sub-net 10.0.2.0 --tun-dev tun100
 
 #client side
-tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
+./tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 
 # bandwagonhost VPS 
