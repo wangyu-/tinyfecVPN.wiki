@@ -60,8 +60,8 @@ Vultr assign a `/64` block to your default interface, by default. You can use an
 
 ifconfig output:
 ```
-eth0      Link encap:Ethernet  HWaddr 56:00:00:61:f2:2c
-          inet addr:44.55.66.77 Bcast:45.76.101.255  Mask:255.255.254.0
+eth0      Link encap:Ethernet  HWaddr 12:00:00:34:56:78
+          inet addr:44.55.66.77 Bcast:44.55.66.255  Mask:255.255.254.0
           inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22c/64 Scope:Global
           inet6 addr: 2001:19f0:aabb:ccdd:5400:ff:fe61:f22d/128 Scope:Global
           inet6 addr: fe80::5400:ff:fe61:f22c/64 Scope:Link
