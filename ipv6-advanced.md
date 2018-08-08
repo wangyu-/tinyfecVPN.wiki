@@ -88,7 +88,7 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 ```
 
 # Vultr VPS
-Vultr assign a `/64` block to your default interface, by default. You can use any address in the `/64`,without the need of web control page. But you have to use NDP proxy to make new assigned address routeable. 
+Vultr assign a `/64` block to your default interface, by default. You can use any address in the `/64`,without the need of web control page. But you have to use NDP proxy to make new assigned address routeable. (by contrast. bandwagon host's new ip is assigned via web control page, and become routable as soon as you assigned it)
 
 ifconfig output:
 ```
