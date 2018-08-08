@@ -10,7 +10,7 @@ assume you have already set up a tinyfecVPN connection:
 ./tinyvpn_mips24kc_be  -c -r44.55.66.77:3000 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 
-# bandwagonhost VPS 
+# example1: bandwagonhost VPS 
 bandwagonhost VPS is used as an example. Though bandwagonhost VPS gives you a `/64` block, it only allows you to use 3 
  individual ipv6 addresses. Nevertheless, we only need 2 to get it work.  
 
@@ -99,7 +99,7 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           TX packets:215513 errors:0 dropped:0 overruns:0 carrier:0
 ```
 
-# Vultr VPS
+# example2: Vultr VPS
 Vultr assign a `/64` block to your default interface by default. You can use any address in the `/64` block,without the need of web control page. But you have to use NDP proxy to make new assigned address routeable. (by contrast. bandwagon host's new ip is assigned via web control page, and become routable as soon as you assigned it. bandwagon host only allows 3 individual ipv6 addresses instead of a whole block)
 
 ifconfig output:
