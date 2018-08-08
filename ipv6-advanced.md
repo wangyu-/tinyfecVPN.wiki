@@ -42,6 +42,17 @@ config two ip address at VPS's web control page:
 ```
 reboot to let the change take effect.
 
+now the ifconfig output:
+```
+venet0    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          inet addr:127.0.0.1  P-t-P:127.0.0.1  Bcast:0.0.0.0  Mask:255.255.255.255
+          inet6 addr: 2607:8700:aabb:ccdd::/128 Scope:Global
+          inet6 addr: 2607:8700:aabb:ccdd::2/128 Scope:Global
+          UP BROADCAST POINTOPOINT RUNNING NOARP  MTU:1500  Metric:1
+          RX packets:730020 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:1180760 errors:0 dropped:330 overruns
+```
+
 delete one ip addres from the default interface, bc we want to use it for our VPN client
 ```
 ip addr del 2607:8700:aabb:ccdd::2 dev venet0
