@@ -33,7 +33,7 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 ```
 ### prepare
 
-config two ip address at VPS's control page: 
+config two ip address at VPS's web control page: 
 ```
 #this should be the default one, you'd better not change it
 2607:8700:aabb:ccdd::
