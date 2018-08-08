@@ -12,7 +12,7 @@ assume you have already set up a tinyfecVPN connection:
 
 # bandwagonhost VPS 
 bandwagonhost VPS is used as an example. Though bandwagonhost VPS gives you a `/64` block, it only allows you to use 3 
- ipv6 addresses. Nevertheless, we only need 2 to get it work.  
+ individual ipv6 addresses. Nevertheless, we only need 2 to get it work.  
 
 It may not work with other VPS providers.
 
@@ -78,14 +78,6 @@ sysctl -w net.ipv6.conf.all.forwarding=1
 ip -6 addr add 2607:8700:aabb:ccdd::2/64 dev tun100
 ip -6 route add default via 2607:8700:aabb:ccdd::10
 ```
-### Other
-
-Maybe you also need this at server side or both sides
-```
-ip6tables -I INPUT -p ipv6-icmp -j ACCEPT
-ip6tables -I OUTPUT -p ipv6-icmp -j ACCEPT
-ip6tables -I FORWARD -p ipv6-icmp -j ACCEPT
-```
 
 ### Done
 Done. Now the client `2607:8700:aabb:ccdd::2` is reachable publicly.
@@ -127,9 +119,9 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 
 ### run at server side
 ```
-ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
 sysctl -w net.ipv6.conf.all.forwarding=1
 sysctl -w net.ipv6.conf.all.proxy_ndp=1
+ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
 ip neigh add proxy 2001:19f0:aabb:ccdd::2 dev eth0   # its eth0 here, the default network interface.
 ```
 
