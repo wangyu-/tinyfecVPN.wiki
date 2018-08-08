@@ -16,6 +16,21 @@ bandwagonhost VPS is used as an example. Though bandwagonhost VPS gives you a `/
 
 It may not work with other VPS providers.
 
+the ifconfig output before we start:
+```
+venet0    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          inet addr:127.0.0.1  P-t-P:127.0.0.1  Bcast:0.0.0.0  Mask:255.255.255.255
+          inet6 addr: 2607:8700:aabb:ccdd::/128 Scope:Global
+          UP BROADCAST POINTOPOINT RUNNING NOARP  MTU:1500  Metric:1
+          RX packets:730020 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:1180760 errors:0 dropped:330 overruns
+
+tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+          inet addr:10.0.2.1  P-t-P:10.0.2.2  Mask:255.255.255.255
+          UP POINTOPOINT RUNNING NOARP MULTICAST  MTU:1500  Metric:1
+          RX packets:145461 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:215513 errors:0 dropped:0 overruns:0 carrier:0
+```
 ### prepare
 
 config two ip address at VPS's control page: 
@@ -64,7 +79,7 @@ venet0    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           RX packets:730020 errors:0 dropped:0 overruns:0 frame:0
           TX packets:1180760 errors:0 dropped:330 overruns
 
-tun300    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           inet addr:10.0.2.1  P-t-P:10.0.2.2  Mask:255.255.255.255
           inet6 addr: 2607:8700:aabb:ccdd::10/64 Scope:Global
           UP POINTOPOINT RUNNING NOARP MULTICAST  MTU:1500  Metric:1
