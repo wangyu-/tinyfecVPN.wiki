@@ -119,9 +119,9 @@ tun100    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 
 ### run at server side
 ```
+ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
 sysctl -w net.ipv6.conf.all.forwarding=1
 sysctl -w net.ipv6.conf.all.proxy_ndp=1
-ip -6 addr add 2001:19f0:aabb:ccdd::10/120 dev tun100    # use /120 here, to avoid messing up the route table..
 ip -6 neigh add proxy 2001:19f0:aabb:ccdd::2 dev eth0   # its eth0 here, the default network interface.
 ```
 
