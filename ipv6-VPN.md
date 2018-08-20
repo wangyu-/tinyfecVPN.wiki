@@ -39,4 +39,15 @@ Now you can get a score of 10/10 from test-ipv6.com
 
 # establish a tinyfecVPN connection via ipv6
 
-tinyfecvpn currenly doesnt support it natively, but with the help of a 6to4/4to6 tunnel you can connect via ipv6 easily, the process is trival. (socat,tinyportMapper,udp2raw and UDPspeeder all support 6to4/4to6 tunnel)
+Just use ipv6 addresses:
+
+```
+#server side
+./tinyvpn -s -l [::]:30000 --sub-net 10.0.2.0 --tun-dev tun100
+
+#client side
+tinyvpn_mips24kc_be  -c -r[2607:8700:aabb:ccdd::1]:3000 --sub-net 10.0.2.0 --tun-dev tun100
+```
+
+##### for old version
+For old version of tinyfecVPN which doesnt support ipv6, with the help of a 6to4/4to6 tunnel you can connect via ipv6 easily, the process is trival. (socat,tinyportMapper,udp2raw and UDPspeeder all support 6to4/4to6 tunnel)
