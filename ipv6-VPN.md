@@ -39,7 +39,7 @@ Now you can get a score of 10/10 from test-ipv6.com
 
 # establish a tinyfecVPN connection via ipv6
 
-Just use ipv6 addresses:
+Just use ipv6 addresses,example:
 
 ```
 #server side
