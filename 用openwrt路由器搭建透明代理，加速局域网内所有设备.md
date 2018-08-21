@@ -4,7 +4,7 @@
 
 # 简介
 
-本文介绍把tinyfecVPN运行在路由器上，由路由器透明加速局域网内的所有设备的所有流量(tcp/udp/icmp)。本文跟《[用树莓派做路由器，搭建透明代理，加速游戏主机的网络](https://github.com/wangyu-/UDPspeeder/wiki/%E7%94%A8%E6%A0%91%E8%8E%93%E6%B4%BE%E5%81%9A%E8%B7%AF%E7%94%B1%E5%99%A8%EF%BC%8C%E6%90%AD%E5%BB%BA%E9%80%8F%E6%98%8E%E4%BB%A3%E7%90%86%EF%BC%8C%E5%8A%A0%E9%80%9F%E6%B8%B8%E6%88%8F%E4%B8%BB%E6%9C%BA%E7%9A%84%E7%BD%91%E7%BB%9C)》类似，只不过环境运行在openwrt路由器上，另外做了一些额外的修改。(tinyfecVPN可以换成UDPspeeder+OpenVPN，需要做适当改动)
+本文介绍把tinyfecVPN运行在路由器上，由路由器透明加速局域网内的所有设备的所有流量(tcp/udp/icmp)。本文跟《[用树莓派做路由器，搭建透明代理，加速游戏主机的网络](https://github.com/wangyu-/UDPspeeder/wiki/%E7%94%A8%E6%A0%91%E8%8E%93%E6%B4%BE%E5%81%9A%E8%B7%AF%E7%94%B1%E5%99%A8%EF%BC%8C%E6%90%AD%E5%BB%BA%E9%80%8F%E6%98%8E%E4%BB%A3%E7%90%86%EF%BC%8C%E5%8A%A0%E9%80%9F%E6%B8%B8%E6%88%8F%E4%B8%BB%E6%9C%BA%E7%9A%84%E7%BD%91%E7%BB%9C)》类似，只不过环境运行在openwrt路由器上，另外做了一些易用性方面的改进。(tinyfecVPN可以换成UDPspeeder+OpenVPN，需要做适当改动)
 
 本文基于官方原版的OpenWrt Chaos Calmer 15.05.1，假设你用的是双频(2.4ghz+5ghz)路由器，假设你的路由器已经能成功上网了(比如通过插网线PPPOE拨号/通过wifi连到了有网的上级路由器/通过网线连到了有网的上级路由器)。 
 
