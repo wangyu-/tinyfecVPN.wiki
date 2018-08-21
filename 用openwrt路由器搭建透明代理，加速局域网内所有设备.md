@@ -17,7 +17,7 @@ wdr4310-5ghz-2    #默认走透明代理的wifi热点
 
 # 步骤
 
-## 配置VPS
+## 1.配置VPS
 ```
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
@@ -29,7 +29,7 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
 ```
 ./tinyvpn -s -l 0.0.0.0:30001 --sub-net 10.222.0.0 --tun-dev tun100
 ```
-## 在路由器上运行tinyfecVPN client
+## 2.在路由器上运行tinyfecVPN client
 
 ```
 ./tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.222.0.0 --tun-dev tun100
@@ -38,15 +38,15 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
 
 (另外强烈建议把这个tun100设置成持久性tun设备，方法见wifi。否则你杀掉tinyfecVPN重启后，tun设备会消失，进而ip route添加的路由表会失效，需要重新添加，比较麻烦）
 
-## 在路由器web界面上进行各种配置
+## 3.在路由器web界面上进行各种配置
 
-#### 建立interface：WAN_VPN
+#### 3.1建立interface：WAN_VPN
 Protocol选`unmanaged`。
 物理接口选`Ethernet Adapter: "tun100"`
 
 在Firewall Settings里建立一个新的zone: wan_vpn_zone
 
-#### 开启额外的wifi热点
+#### 3.2开启额外的wifi热点
 本来路由器是默认开启了2个wifi热点的:
 ```
 wdr4310-2.4ghz
@@ -59,20 +59,20 @@ wdr4310-2.4ghz-2
 wdr4310-5ghz-2
 ```
 
-#### 给新的wifi热点建立interface:LAN_VPN
+#### 3.3给新的wifi热点建立interface:LAN_VPN
 
 首先确认你的interface里有个叫`LAN`的interface桥接了你的`wdr4310-2.4ghz``wdr4310-5ghz`这两个热点(可能同时也桥接了有线网口)，并且同时应该有一个叫`LAN`的zone(这些是路由器自带的，所以不用自己操作)
 
 现在，新建一个叫`LAN_VPN`的interface，桥接`wdr4310-2.4ghz-2``wdr4310-5ghz-2`这两个interface。在Firewall Settings里建立一个新的zone: wan_vpn_zone
 
-#### 配置LAN和LAN_VPN这2个interface
+#### 3.4配置LAN和LAN_VPN这2个interface
 把LAN的protocol选为static address，IP设置为192.168.200.1；设置dhcpserver,DHCP范围：192.168.200.128~255。
 
 对LAN_VPN做同样设置，IP设置为192.168.202.1，DHCP范围：192.168.202.128~255。
 
 把LAN_VPN的NDS设置为8.8.8.8。
 
-#### 设置防火墙规则
+#### 3.5设置防火墙规则
 在network->firwall页面设置：
 ```
 lan==>wan_vpn_zone  wan_zone
@@ -80,9 +80,9 @@ wan_zone==>reject  (开启Masquerading和MSS clamping)
 lan_vpn_zone==>wan_vpn_zone  wan_zone
 wan_vpn_zone==>reject   (开启Masquerading和MSS clamping)
 ```
-## ssh进路由器，在命令行下操作：
+## 4 ssh进路由器，在命令行下操作：
 
-#### 修改"/etc/iproute2/rt_tables"
+#### 4.1修改"/etc/iproute2/rt_tables"
 
 加入如下内容:
 ```
@@ -90,7 +90,7 @@ wan_vpn_zone==>reject   (开启Masquerading和MSS clamping)
 101     lanvpn2
 ```
 
-#### 修改路由表(ip route)，和策略路由规则(ip rule)
+#### 4.2 修改路由表(ip route)，和策略路由规则(ip rule)
 
 ```
 ip ro replace table lanvpn throw 192.168.0.0/16
