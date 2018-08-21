@@ -1,0 +1,160 @@
+（本教程还有待补充完善，主要是缺图片，不适合不熟悉openwrt的新手，只推荐给有经验的人参考）
+
+# 简介
+
+本文介绍把tinyfecVPN运行在路由器上，由路由器透明加速局域网内的所有设备。本文跟《用树莓派做路由器，搭建透明代理，加速游戏主机的网络》类似，只不过环境运行在openwrt路由器上，另外做了一些额外的修改。
+
+本文基于官方原版的OpenWrt Chaos Calmer 15.05.1，假设你用的是双频路由器，假设你的路由器已经能成功上网了(比如通过插网线PPPOE拨号/通过wifi连到了有网的上级路由器/通过网线连到了有网的上级路由器)。 
+
+本教程教你在默认的2个wifi热点基础上，额外添加2个带透明代理的wifi热点。配置成功以后路由器会有4个wifi热点：
+
+```
+wdr4310-2.4ghz    #正常wifi热点
+wdr4310-2.4ghz-2  #默认走透明代理的wifi热点
+wdr4310-5ghz      #正常wifi热点
+wdr4310-5ghz-2    #默认走透明代理的wifi热点
+```
+
+# 步骤
+
+## 配置VPS
+```
+#开启ip forward:
+echo 1 >/proc/sys/net/ipv4/ip_forward
+#配置SNAT:
+iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
+```
+
+启动tinyfecVPN server:
+```
+./tinyvpn -s -l 0.0.0.0:30001 --sub-net 10.222.0.0 --tun-dev tun100
+```
+## 在路由器上运行tinyfecVPN client
+
+```
+./tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.222.0.0 --tun-dev tun100
+```
+(建议自行加入开机自启)
+
+(另外强烈建议把这个tun100设置成持久性tun设备，方法见wifi。否则你杀掉tinyfecVPN重启后，tun设备会消失，进而ip route添加的路由表会失效，需要重新添加，比较麻烦）
+
+## 在路由器web界面上进行各种配置
+
+#### 建立interface：WAN_VPN
+Protocol选`unmanaged`。
+物理接口选`Ethernet Adapter: "tun100"`
+
+在Firewall Settings里建立一个新的zone: wan_vpn_zone
+
+#### 开启额外的wifi热点
+本来路由器是默认开启了2个wifi热点的:
+```
+wdr4310-2.4ghz
+wdr4310-5ghz
+```
+
+现在你需要在network-->wifi里面再建两个：
+```
+wdr4310-2.4ghz-2
+wdr4310-5ghz-2
+```
+
+#### 给新的wifi热点建立interface:LAN_VPN
+
+首先确认你的interface里有个叫`LAN`的interface桥接了你的`wdr4310-2.4ghz``wdr4310-5ghz`这两个热点(可能同时也桥接了有线网口)，并且同时应该有一个叫`LAN`的zone(这些是路由器自带的，所以不用自己操作)
+
+现在，新建一个叫`LAN_VPN`的interface，桥接`wdr4310-2.4ghz-2``wdr4310-5ghz-2`这两个interface。在Firewall Settings里建立一个新的zone: wan_vpn_zone
+
+#### 配置LAN和LAN_VPN这2个interface
+把LAN的protocol选为static address，IP设置为192.168.200.1；设置dhcpserver,DHCP范围：192.168.200.128~255。
+
+对LAN_VPN做同样设置，IP设置为192.168.202.1，DHCP范围：192.168.202.128~255。
+
+把LAN_VPN的NDS设置为8.8.8.8。
+
+#### 设置防火墙规则
+在network->firwall页面设置：
+```
+lan==>wan_vpn_zone  wan_zone
+wan_zone==>reject  (开启Masquerading和MSS clamping)
+lan_vpn_zone==>wan_vpn_zone  wan_zone
+wan_vpn_zone==>reject   (开启Masquerading和MSS clamping)
+```
+## ssh进路由器，在命令行下操作：
+
+#### 修改"/etc/iproute2/rt_tables"
+
+加入如下内容:
+```
+100     lanvpn
+101     lanvpn2
+```
+
+#### 修改路由表(ip route)，和策略路由规则(ip rule)
+
+```
+ip ro replace table lanvpn throw 192.168.0.0/16
+ip ro replace table lanvpn throw 10.0.0.0/16
+ip ro replace table lanvpn unreachable 0.0.0.0/0  metric 2
+
+ip rule add from 192.168.202.128/25 lookup lanvpn priority 30001
+ip rule add from 192.168.200.0/25 lookup lanvpn priority 30001
+ip ro replace table lanvpn default via 10.222.0.1 dev tun100
+```
+
+#  完成
+
+这样应该就完成了。连接到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的所有设备会默认走代理加速。连到`wdr4310-2.4ghz` `wdr4310-5ghz`的设备像原来一样，走直连。 
+
+### 高级用法：免更换wifi切换代理
+
+另外，此环境还支持在不重连wifi的情况下切换代理状态。
+
+在连到`wdr4310-2.4ghz` `wdr4310-5ghz`的情况下，如果你手动把ip改为192.168.200.2~127,这个设备就会变为走代理的状态。(同时你最好把dns改成8.8.8.8)
+
+同理，在连到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的情况下，如果你手动把ip改为192.168.202.2~127，这个设备就会变成不走代理的状态。（同时最好把dns改成192.168.202.1）
+
+上面的方法在用桥接模式的虚拟机时非常方便。 
+
+### 教程改进：开机自启
+
+##### tinyfecVPN部分
+你可以把如下内容保存成`/root/tinyvpn.sh`，然后在/etc/rc.local里运行 `/root/tinyvpn.sh &`。 这样如果tinyfecvpn启动失败，会自动等10秒后重试。如果tinyfecvpn挂掉了（虽然不太可能发生），也会在10秒后复活。
+```
+#! /bin/sh
+while true
+   do
+   /root/tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.222.0.0 --tun-dev tun100
+   sleep 10
+done
+```
+
+##### 路由表和策略路由部分
+同理，你可以把如下内容保存成`/root/route.sh`，然后在/etc/rc.local里运行 `/root/route.sh &`。 这样脚本可以自动定期重新添加需要的路由表和策略路由规则，防止添加的策略丢失。
+```
+while true
+   do
+        ip ro replace table lanvpn throw 192.168.0.0/16
+        ip ro replace table lanvpn throw 10.0.0.0/16
+        ip ro replace table lanvpn unreachable 0.0.0.0/0  metric 2
+
+        ip rule|grep 192.168.202.128  ###ip rule命令不支持replace，所以先见检查是否存在，避免冲突添加
+        res=$?
+        if [ $res -ne 0 ];
+        then
+                echo ne1
+                ip rule add from 192.168.202.128/25 lookup lanvpn priority 30001
+        fi
+
+        ip rule|grep 192.168.200.0
+        res=$?
+        if [ $res -ne 0 ];
+        then
+                echo ne1_2
+                ip rule add from 192.168.200.0/25 lookup lanvpn priority 30001
+        fi
+
+        ip ro replace table lanvpn default via 10.222.0.1 dev tun100
+        sleep 10
+   done
+```
