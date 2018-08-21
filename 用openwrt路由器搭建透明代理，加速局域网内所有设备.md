@@ -39,7 +39,7 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
 ```
 (建议自行加入开机自启)
 
-(另外强烈建议把这个tun100设置成持久性tun设备，方法见wifi。否则你杀掉tinyfecVPN重启后，tun设备会消失，进而ip route添加的路由表会失效，需要重新添加，比较麻烦）
+(另外建议把这个tun100设置成持久性tun设备，方法见wiki）
 
 ## 3.在路由器web界面上进行各种配置
 
