@@ -78,10 +78,10 @@ wdr4310-5ghz-2
 #### 3.5设置防火墙规则
 在network->firwall页面设置：
 ```
-lan==>wan_vpn_zone  wan_zone
-wan_zone==>reject  (开启Masquerading和MSS clamping)
-lan_vpn_zone==>wan_vpn_zone  wan_zone
-wan_vpn_zone==>reject   (开启Masquerading和MSS clamping)
+lan==>wan_vpn_zone  wan_zone (所有方框都不打勾)
+wan_zone==>reject  (Masquerading和MSS clamping打勾)
+lan_vpn_zone==>wan_vpn_zone  wan_zone (所有方框都不打勾)
+wan_vpn_zone==>reject   (开启Masquerading和MSS clamping打勾)
 ```
 ## 4 ssh进路由器，在命令行下操作：
 
@@ -107,7 +107,7 @@ ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 (重启后需要重新添加)
 #  完成
 
-这样应该就完成了。连接到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的所有设备会默认走代理加速。连到`wdr4310-2.4ghz` `wdr4310-5ghz`的设备像原来一样，走直连。 
+这样就完成了。连接到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的所有设备会默认走代理加速。连到`wdr4310-2.4ghz` `wdr4310-5ghz`的设备像原来一样，走直连。 
 
 ### 高级用法：免更换wifi切换代理
 
@@ -118,14 +118,15 @@ ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 同理，在连到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的情况下，如果你手动把ip改为192.168.202.2~127，这个设备就会变成不走代理的状态。（同时最好把dns改成192.168.202.1）
 
 上面的方法在用桥接模式的虚拟机时非常方便。 
+
 ### 教程改进：增加udp2raw
 
-没什么好讲的，只是在tinyfecVPN前面串个udp2raw，过程略。
+应对运营商的udp限制，在tinyfecVPN前面串个udp2raw，没什么好讲的，过程略。
 
 ### 教程改进：开机自启
 
 ##### tinyfecVPN部分
-你可以把如下内容保存成`/root/tinyvpn.sh`，然后在/etc/rc.local里运行 `/root/tinyvpn.sh &`。 这样如果tinyfecvpn启动失败，会自动等10秒后重试。如果tinyfecvpn挂掉了（虽然不太可能发生），也会在10秒后复活。
+你可以把如下内容保存成`/root/tinyvpn.sh`，然后在/etc/rc.local里运行 `/root/tinyvpn.sh &`。 这样如果tinyfecvpn启动失败(比如网卡还没初始化好)，会自动等10秒后重试。如果tinyfecvpn挂掉了（虽然不太可能发生），也会在10秒后复活。
 ```
 #! /bin/sh
 while true
@@ -138,6 +139,7 @@ done
 ##### 路由表和策略路由部分
 同理，你可以把如下内容保存成`/root/route.sh`，然后在/etc/rc.local里运行 `/root/route.sh &`。 这样脚本可以自动定期重新添加需要的路由表和策略路由规则，防止添加的策略丢失。
 ```
+#! /bin/sh
 while true
    do
         ip ro replace table lanvpn throw 192.168.0.0/16
@@ -166,7 +168,7 @@ while true
 ```
 
 ### 教程改进：增加wdr4310-2.4ghz-3和wdr4310-5ghz-3
-另外可以在此教程基础上增加`wdr4310-2.4ghz-3`和`wdr4310-5ghz-3`,连到这2个wifi热点，会根据ip所在地和域名规则自动决定是否走代理。 然而配置起来非常麻烦，这里就不讲了。
+另外可以在此教程基础上增加`wdr4310-2.4ghz-3`和`wdr4310-5ghz-3`,连到这2个wifi热点后根据ip所在地和域名规则自动决定是否走代理。 然而配置起来非常麻烦，这里就不讲了。 
 
 ### 教程改进：ipv6
 
@@ -178,6 +180,10 @@ https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
 
 ### 教程改进：把计算搬到树莓派上
 
-因为`tplink wdr4310`这个路由器CPU不是很好，实际上我用的是tinyfecVPN(关掉fec当普通VPN用)+UDPspeeder+udp2raw的组合，把计算繁重的UDPspeeder+udp2raw运行在了树莓派上(用网线和`wdr4310`)相连，`wdr4310`上面只运行tinyfecVPN。
+因为`tplink wdr4310`这个路由器CPU性能不是很好(580mhz mips)，实际上我用的是tinyfecVPN(关掉fec当普通VPN用)+UDPspeeder+udp2raw的组合，把计算繁重的UDPspeeder+udp2raw运行在了树莓派上(用网线和`wdr4310`)相连，`wdr4310`上面只运行tinyfecVPN。
 
 其中tinyfecVPN使用`--disable-fec`关掉fec，并添加参数`--disable-obscure --disable-checksum --mssfix 0`最大程度节省性能。
+
+至于为啥不把所有东西都搬到树莓派上：1.树莓派的无线网卡不好。2.openwrt的web界面比较方便 
+
+如果你的路由器网卡还不错，但是CPU较弱，可以尝试此方法。
