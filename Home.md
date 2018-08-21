@@ -29,7 +29,7 @@ Welcome to the tinyfecVPN wiki!
 
 [[用openwrt路由器搭建透明代理，加速局域网内所有设备]]
 
-#### 未分类
+###### 杂
 
 [[透过tinyfecVPN免改iptables加速网络]]
 
