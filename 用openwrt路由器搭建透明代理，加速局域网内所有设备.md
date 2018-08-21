@@ -81,7 +81,7 @@ wdr4310-5ghz-2
 lan==>wan_vpn_zone  wan_zone (所有方框都不打勾)
 wan_zone==>reject  (Masquerading和MSS clamping打勾)
 lan_vpn_zone==>wan_vpn_zone  wan_zone (所有方框都不打勾)
-wan_vpn_zone==>reject   (开启Masquerading和MSS clamping打勾)
+wan_vpn_zone==>reject   (Masquerading和MSS clamping打勾)
 ```
 ## 4 ssh进路由器，在命令行下操作：
 
