@@ -20,9 +20,9 @@ Welcome to the tinyfecVPN wiki!
 
 #### 应用实例
 
-[[tinyfecVPN运行在虚拟机中，加速windows和局域网内其他主机的网络]] 
-
 [[tinyfecVPN运行在linux上，透明加速linux本机的网络]]
+
+[[tinyfecVPN运行在虚拟机中，加速windows和局域网内其他主机的网络]] 
 
 [[透过tinyfecVPN免改iptables加速网络]]
 
