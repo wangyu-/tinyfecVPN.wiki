@@ -175,3 +175,7 @@ while true
 https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN
 
 https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
+
+### 教程改进：把计算搬到树莓派上
+
+因为`tplink wdr4310`这个路由器CPU不是很好，实际上我用的是tinyfecVPN(关掉fec当普通VPN用)+UDPspeeder+udp2raw的组合，把计算繁重的UDPspeeder+udp2raw运行在了树莓派上(用网线和`wdr4310`)相连，`wdr4310`上面只运行tinyfecVPN。
