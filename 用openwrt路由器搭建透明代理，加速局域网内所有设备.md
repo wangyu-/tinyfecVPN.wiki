@@ -92,7 +92,7 @@ wan_vpn_zone==>reject   (开启Masquerading和MSS clamping)
 100     lanvpn
 101     lanvpn2
 ```
-
+(重启后继续有效)
 #### 4.2 修改路由表(ip route)，和策略路由规则(ip rule)
 
 ```
@@ -104,7 +104,7 @@ ip rule add from 192.168.202.128/25 lookup lanvpn priority 30001
 ip rule add from 192.168.200.0/25 lookup lanvpn priority 30001
 ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 ```
-
+(重启后需要重新添加)
 #  完成
 
 这样应该就完成了。连接到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的所有设备会默认走代理加速。连到`wdr4310-2.4ghz` `wdr4310-5ghz`的设备像原来一样，走直连。 
