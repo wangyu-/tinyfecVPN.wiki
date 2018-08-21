@@ -184,6 +184,6 @@ https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
 
 其中tinyfecVPN使用`--disable-fec`关掉fec，并添加参数`--disable-obscure --disable-checksum --mssfix 0`最大程度节省性能。
 
-至于为啥不把所有东西都搬到树莓派上、只用树莓派： 1.树莓派的无线网卡不好。2.openwrt的web界面比较方便。 （参考 [此issue](https://github.com/wangyu-/tinyfecVPN/issues/50) ）
+至于为啥不把所有东西都搬到树莓派上、只用树莓派： 1.树莓派的无线网卡不好。2.openwrt的web界面比较方便。 （参考:[此issue](https://github.com/wangyu-/tinyfecVPN/issues/50) ）
 
 如果你的路由器网卡还不错，但是CPU较弱，可以尝试此方法。
