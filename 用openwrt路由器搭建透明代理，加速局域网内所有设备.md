@@ -163,3 +163,14 @@ while true
         sleep 10
    done
 ```
+
+### 教程改进：增加wdr4310-2.4ghz-3和wdr4310-5ghz-3
+另外可以在此教程基础上增加`wdr4310-2.4ghz-3`和`wdr4310-5ghz-3`,连到这2个wifi热点，会根据ip所在地和域名规则自动决定是否走代理。 然而配置起来非常麻烦，这里就不讲了。
+
+### 教程改进：ipv6
+
+在本教程基础上可以添加ipv6支持。只要理解了前面的内容，再对ipv6有一定了解，配置起来不难。篇幅原因，具体内容不讲了。tinyfecVPN的ipv6设置可以参考下面2个文章：
+
+https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN
+
+https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
