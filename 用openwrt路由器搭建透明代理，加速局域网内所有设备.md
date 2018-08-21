@@ -123,7 +123,7 @@ ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 
 ### 教程改进：增加udp2raw
 
-应对运营商的udp限制，在tinyfecVPN前面串个udp2raw，没什么好讲的，过程略。
+在tinyfecVPN前面串个udp2raw，可以应对运营商的udp限制，没什么好讲的，过程略。
 
 ### 教程改进：开机自启
 
