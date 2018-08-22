@@ -27,18 +27,18 @@ wdr4310-5ghz-2    #默认走透明代理的wifi热点
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
 #配置SNAT:
-iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 10.0.0.0/16 ! -d 10.0.0.0/16 -j MASQUERADE
 ```
 
 启动tinyfecVPN server:
 ```
-./tinyvpn -s -l 0.0.0.0:30001 --sub-net 10.222.0.0 --tun-dev tun100
+./tinyvpn -s -l 0.0.0.0:30001 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 (需要nolimit版的server端)
 ## 2.在路由器上运行tinyfecVPN client
 
 ```
-./tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.222.0.0 --tun-dev tun100
+./tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.0.2.0 --tun-dev tun100
 ```
 (建议自行加入开机自启)
 
@@ -120,7 +120,7 @@ ip ro replace table lanvpn unreachable 0.0.0.0/0  metric 2
 
 ip rule add from 192.168.202.128/25 lookup lanvpn priority 30001
 ip rule add from 192.168.200.0/25 lookup lanvpn priority 30001
-ip ro replace table lanvpn default via 10.222.0.1 dev tun100
+ip ro replace table lanvpn default via 10.0.2.1 dev tun100
 ```
 (重启后需要重新添加)
 #  完成
@@ -153,7 +153,7 @@ ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 #! /bin/sh
 while true
    do
-   /root/tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.222.0.0 --tun-dev tun100
+   /root/tinyvpn -c -r 45.66.77.88:30001 --sub-net 10.0.2.0 --tun-dev tun100
    sleep 10
 done
 ```
@@ -184,7 +184,7 @@ while true
                 ip rule add from 192.168.200.0/25 lookup lanvpn priority 30001
         fi
 
-        ip ro replace table lanvpn default via 10.222.0.1 dev tun100
+        ip ro replace table lanvpn default via 10.0.2.1 dev tun100
         sleep 10
    done
 ```
