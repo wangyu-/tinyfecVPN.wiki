@@ -51,6 +51,9 @@ Protocol选`unmanaged`。
 
 在Firewall Settings里建立一个新的zone: wan_vpn_zone
 
+最终效果如下：
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture7.PNG)
+
 #### 3.2开启额外的wifi热点
 本来路由器是默认开启了2个wifi热点的:
 ```
@@ -92,7 +95,7 @@ wan_zone==>reject  (Masquerading和MSS clamping打勾)
 lan_vpn_zone==>wan_vpn_zone  wan_zone (所有方框都不打勾)
 wan_vpn_zone==>reject   (Masquerading和MSS clamping打勾)
 ```
-截图：
+最终效果：
 
 ![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture4.PNG)
 
