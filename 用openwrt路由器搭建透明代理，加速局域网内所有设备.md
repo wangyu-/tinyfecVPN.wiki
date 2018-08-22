@@ -8,7 +8,7 @@
 
 本文介绍的方法是基于VPN的，另外用$$-redir+kcptun+UDPspeeder也是可行的(除了不能加速icmp)，本文不涵盖$$-redir的方法。
 
-本文基于官方原版的OpenWrt Chaos Calmer 15.05.1，假设你用的是双频(2.4ghz+5ghz)路由器，假设你的路由器已经能成功上网了(比如通过插网线PPPOE拨号/通过wifi连到了有网的上级路由器/通过网线连到了有网的上级路由器)。 
+本文基于官方原版的OpenWrt Chaos Calmer 15.05.1，假设你用的是双频路由器(自带2.4ghz+5ghz 2个wifi热点)，假设你的路由器已经能成功上网了(比如通过插网线PPPOE拨号/通过wifi连到了有网的上级路由器/通过网线连到了有网的上级路由器)。 
 
 本教程教你在默认的2个wifi热点基础上，额外添加2个带透明代理的wifi热点。教程里用的路由器是`tplink wdr4310`，配置成功以后路由器会有4个wifi热点：
 
@@ -34,6 +34,7 @@ iptables -t nat -A POSTROUTING -s 10.222.0.0/16 ! -d 10.222.0.0/16 -j MASQUERADE
 ```
 ./tinyvpn -s -l 0.0.0.0:30001 --sub-net 10.222.0.0 --tun-dev tun100
 ```
+(需要nolimit版的server端)
 ## 2.在路由器上运行tinyfecVPN client
 
 ```
