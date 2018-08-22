@@ -27,7 +27,7 @@ wdr4310-5ghz-2    #默认走透明代理的wifi热点
 #开启ip forward:
 echo 1 >/proc/sys/net/ipv4/ip_forward
 #配置SNAT:
-iptables -t nat -A POSTROUTING -s 10.0.0.0/16 ! -d 10.0.0.0/16 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 10.0.2.0/24 ! -d 10.0.2.0/24 -j MASQUERADE
 ```
 
 启动tinyfecVPN server:
