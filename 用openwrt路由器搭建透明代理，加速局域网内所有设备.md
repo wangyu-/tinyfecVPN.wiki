@@ -142,7 +142,7 @@ ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 
 ### 教程改进：增加udp2raw
 
-在tinyfecVPN前面串个udp2raw，可以应对运营商的udp限制，没什么好讲的，过程略。
+在tinyfecVPN前面串个udp2raw，可以应对运营商的udp屏蔽/限速，并可以加密流量。过程很简单，这里就略过了。
 
 ### 教程改进：开机自启
 
@@ -167,7 +167,7 @@ while true
         ip ro replace table lanvpn throw 10.0.0.0/16
         ip ro replace table lanvpn unreachable 0.0.0.0/0  metric 2
 
-        ip rule|grep 192.168.202.128  ###ip rule命令不支持replace，所以先见检查是否存在，避免冲突添加
+        ip rule|grep 192.168.202.128  ###ip rule命令不支持replace，所以先检查是否存在，避免重复添加
         res=$?
         if [ $res -ne 0 ];
         then
