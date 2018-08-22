@@ -207,6 +207,6 @@ https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
 
 ![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture5.PNG)
 
-(我的路由器的是通过5ghz无线连到上级路由的方式上网，所以额外有一个WWAN interface，在默认的环境上应该是没有WWAN的。WWAN6是ipv6用的。)
+(我的路由器的是通过5ghz无线连到上级路由的方式上网，所以额外有一个WWAN interface，在默认的环境上应该是没有WWAN的。WWAN6是ipv6用的)
 
-(LAN_VPN2是wdr4310-2.4ghz-3和wdr4310-5ghz-3用的，前面已经简单提过。我在截图时已经把这个interface禁用掉了，请忽略。)
+(LAN_VPN2是wdr4310-2.4ghz-3和wdr4310-5ghz-3用的，前面已经简单提过。我在截图时已经把这个interface禁用掉了，请忽略)
