@@ -64,6 +64,9 @@ wdr4310-2.4ghz-2
 wdr4310-5ghz-2
 ```
 
+最终效果如下：
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture6.PNG)
+(忽略图中的`wdr4310-2.4ghz-3`和`wdr4310-5ghz-3`)
 #### 3.3给新的wifi热点建立interface:LAN_VPN
 
 首先确认你的interface里有个叫`LAN`的interface桥接了你的`wdr4310-2.4ghz``wdr4310-5ghz`这两个热点(可能同时也桥接了有线网口)，并且同时应该有一个叫`LAN`的zone(这些是路由器自带的，所以不用自己操作)
@@ -77,6 +80,9 @@ wdr4310-5ghz-2
 
 把LAN_VPN的DNS设置为8.8.8.8。
 
+`3.3`和`3.4`全部设置好了之后效果如下：
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture.PNG)
+(忽略图中的ipv6部分)
 #### 3.5设置防火墙规则
 在network->firwall页面设置：
 ```
@@ -85,6 +91,10 @@ wan_zone==>reject  (Masquerading和MSS clamping打勾)
 lan_vpn_zone==>wan_vpn_zone  wan_zone (所有方框都不打勾)
 wan_vpn_zone==>reject   (Masquerading和MSS clamping打勾)
 ```
+截图：
+
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture6.PNG)
+
 ## 4 ssh进路由器，在命令行下操作：
 
 #### 4.1修改"/etc/iproute2/rt_tables"
