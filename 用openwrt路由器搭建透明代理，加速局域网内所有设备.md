@@ -1,4 +1,4 @@
-(本教程还有待补充完善，主要是web页面设置部分缺图片，不适合不熟悉openwrt的新手，只推荐给有经验的人参考)
+(本教程不适合不熟悉openwrt的新手，只推荐给有经验的人参考)
 
 (这个环境在我的路由器上稳定运行了半年以上，但是不排除整理成教程时有疏漏，所以仅供参考)
 
@@ -66,6 +66,7 @@ wdr4310-5ghz-2
 
 最终效果如下：
 ![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture6.PNG)
+
 (忽略图中的`wdr4310-2.4ghz-3`和`wdr4310-5ghz-3`)
 #### 3.3给新的wifi热点建立interface:LAN_VPN
 
@@ -93,7 +94,7 @@ wan_vpn_zone==>reject   (Masquerading和MSS clamping打勾)
 ```
 截图：
 
-![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture6.PNG)
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture4.PNG)
 
 ## 4 ssh进路由器，在命令行下操作：
 
@@ -199,3 +200,13 @@ https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
 至于为啥不把所有东西都搬到树莓派上、只用树莓派： 1.树莓派的无线网卡不好。2.openwrt的web界面比较方便。 （参考: [此issue](https://github.com/wangyu-/tinyfecVPN/issues/50) ）
 
 如果你的路由器网卡还不错，但是CPU较弱，可以尝试此方法。
+
+# 其他
+
+另外附上我的路由器的network->interfaces界面的完整截图，供参考：
+
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture5.PNG)
+
+(我的路由器的是通过5ghz无线连到上级路由的方式上网，所以额外有一个WWAN interface，在默认的环境上应该是没有WWAN的。WWAN6是ipv6用的。)
+
+(LAN_VPN2是wdr4310-2.4ghz-3和wdr4310-5ghz-3用的，前面已经简单提过。我在截图时已经把这个interface禁用掉了，请忽略。)
