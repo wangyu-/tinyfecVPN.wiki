@@ -123,7 +123,11 @@ ip ro replace table lanvpn default via 10.222.0.1 dev tun100
 (重启后需要重新添加)
 #  完成
 
-这样就完成了。连接到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的所有设备会默认走代理加速。连到`wdr4310-2.4ghz` `wdr4310-5ghz`的设备像原来一样，走直连。 
+这样就完成了，效果图(win10搜到了4个wifi热点)：
+
+![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture8.PNG)
+
+连接到`wdr4310-2.4ghz-2` `wdr4310-5ghz-2`的所有设备会默认走代理加速。连到`wdr4310-2.4ghz` `wdr4310-5ghz`的设备像原来一样，走直连。
 
 ### 高级用法：免更换wifi切换代理
 
