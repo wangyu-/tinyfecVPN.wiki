@@ -42,7 +42,7 @@ iptables -t nat -A POSTROUTING -s 10.0.0.0/16 ! -d 10.0.0.0/16 -j MASQUERADE
 ```
 (建议自行加入开机自启)
 
-(另外建议把这个tun100设置成持久性tun设备，方法见wiki）
+(另外建议把这个tun100设置成持久性tun设备，方法见wiki。可选）
 
 ## 3.在路由器web界面上进行各种配置
 
