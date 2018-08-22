@@ -84,8 +84,9 @@ wdr4310-5ghz-2
 
 把LAN_VPN的DNS设置为8.8.8.8。
 
-`3.3`和`3.4`全部设置好了之后效果如下：
+**3.3**和**3.4**完成后效果如下：
 ![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture.PNG)
+
 (忽略图中的ipv6部分)
 #### 3.5设置防火墙规则
 在network->firwall页面设置：
