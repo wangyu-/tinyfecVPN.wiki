@@ -163,6 +163,7 @@ done
 #! /bin/sh
 while true
    do
+        echo begin
         ip ro replace table lanvpn throw 192.168.0.0/16
         ip ro replace table lanvpn throw 10.0.0.0/16
         ip ro replace table lanvpn unreachable 0.0.0.0/0  metric 2
@@ -184,6 +185,7 @@ while true
         fi
 
         ip ro replace table lanvpn default via 10.0.2.1 dev tun100
+        echo end
         sleep 10
    done
 ```
