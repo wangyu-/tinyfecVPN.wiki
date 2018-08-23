@@ -108,7 +108,6 @@ wan_vpn_zone==>reject   (Masquerading和MSS clamping打勾)
 加入如下内容:
 ```
 100     lanvpn
-101     lanvpn2
 ```
 (重启后继续有效)
 #### 4.2 修改路由表(ip route)，和策略路由规则(ip rule)
