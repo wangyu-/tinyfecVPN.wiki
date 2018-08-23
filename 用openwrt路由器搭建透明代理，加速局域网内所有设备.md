@@ -50,7 +50,7 @@ iptables -t nat -A POSTROUTING -s 10.0.0.0/16 ! -d 10.0.0.0/16 -j MASQUERADE
 Protocol选`unmanaged`。
 物理接口选`Ethernet Adapter: "tun100"`
 
-在Firewall Settings里建立一个新的zone: wan_vpn_zone
+在Firewall Settings页面建立一个新的zone: wan_vpn_zone
 
 最终效果如下：
 ![](https://raw.githubusercontent.com/wangyu-/files/master/images/openwrt/Capture7.PNG)
@@ -76,7 +76,7 @@ wdr4310-5ghz-2
 
 首先确认你的interface里有个叫`LAN`的interface桥接了你的`wdr4310-2.4ghz``wdr4310-5ghz`这两个热点(可能同时也桥接了有线网口)，并且同时应该有一个叫`LAN`的zone(这些是路由器自带的，所以不用自己操作)
 
-现在，新建一个叫`LAN_VPN`的interface，桥接`wdr4310-2.4ghz-2``wdr4310-5ghz-2`这两个interface。在Firewall Settings里建立一个新的zone: wan_vpn_zone
+现在，新建一个叫`LAN_VPN`的interface，桥接`wdr4310-2.4ghz-2``wdr4310-5ghz-2`这两个interface。在Firewall Settings页面建立一个新的zone: wan_vpn_zone
 
 #### 3.4配置LAN和LAN_VPN这2个interface
 把LAN的protocol选为static address，IP设置为192.168.200.1；设置dhcpserver,DHCP范围：192.168.200.128~255。
