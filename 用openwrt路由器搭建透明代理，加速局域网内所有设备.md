@@ -207,7 +207,7 @@ https://github.com/wangyu-/tinyfecVPN/wiki/ipv6-VPN-advanced
 
 其中tinyfecVPN使用`--disable-fec`关掉fec，并添加参数`--disable-obscure --disable-checksum --mssfix 0`最大程度节省性能。
 
-至于为啥不把所有东西都搬到树莓派上、只用树莓派： 1.树莓派的无线网卡不好。2.openwrt的web界面比较方便。3.只用树莓派其实也可以，见 [这篇文章](https://github.com/wangyu-/UDPspeeder/wiki/%E7%94%A8%E6%A0%91%E8%8E%93%E6%B4%BE%E5%81%9A%E8%B7%AF%E7%94%B1%E5%99%A8%EF%BC%8C%E6%90%AD%E5%BB%BA%E9%80%8F%E6%98%8E%E4%BB%A3%E7%90%86%EF%BC%8C%E5%8A%A0%E9%80%9F%E6%B8%B8%E6%88%8F%E4%B8%BB%E6%9C%BA%E7%9A%84%E7%BD%91%E7%BB%9C)。(openwrt路由器和树莓派的优缺点对比，参考: [此issue](https://github.com/wangyu-/tinyfecVPN/issues/50) )
+至于为啥不把所有东西都搬到树莓派上、只用树莓派： 1.树莓派的无线网卡不好。2.openwrt的web界面比较方便。3.只用树莓派其实也可以，见：[这篇文章](https://github.com/wangyu-/UDPspeeder/wiki/%E7%94%A8%E6%A0%91%E8%8E%93%E6%B4%BE%E5%81%9A%E8%B7%AF%E7%94%B1%E5%99%A8%EF%BC%8C%E6%90%AD%E5%BB%BA%E9%80%8F%E6%98%8E%E4%BB%A3%E7%90%86%EF%BC%8C%E5%8A%A0%E9%80%9F%E6%B8%B8%E6%88%8F%E4%B8%BB%E6%9C%BA%E7%9A%84%E7%BD%91%E7%BB%9C)。(openwrt路由器和树莓派的优缺点对比，参考: [这篇issue](https://github.com/wangyu-/tinyfecVPN/issues/50) )
 
 如果你的路由器网卡还不错，但是CPU较弱，可以尝试此方法。
 
