@@ -12,7 +12,7 @@ Welcome to the tinyfecVPN wiki!
 
 [[ipv6 VPN advanced]]
 
-see aslo [UDPspeeder wiki](https://github.com/wangyu-/UDPspeeder/wiki), which shares the underlying library tinyfecVPN uses, most of the articles (espically FEC parameter related) are there.
+see aslo [UDPspeeder wiki](https://github.com/wangyu-/UDPspeeder/wiki), which shares the underlying library with tinyfecVPN, most of the articles (espically FEC parameter related) are there.
 ## 中文
 
 [[中文文章]]
